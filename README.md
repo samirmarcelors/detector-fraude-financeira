@@ -27,5 +27,5 @@ Fraudes em serviços financeiros geram prejuízos bilionários anualmente. O gra
 
 ## ✒️ Autor
 * *Samir Marcelo Esteve Marques**
-* Graduando em Ciência de Dados e IA - Faculdade Líbano
+* Pós Graduando MBA em Ciência de Dados e IA - Faculdade Líbano
 
