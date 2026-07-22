@@ -1,6 +1,6 @@
 # Detecção e Previsão de Fraudes em Transações Financeiras
 
-Este projeto foi desenvolvido como parte dos meus estudos práticos na graduação de **Ciência de Dados e Inteligência Artificial pela Faculdade Líbano**. O objetivo principal é construir um modelo de Machine Learning capaz de identificar transações fraudulentas em tempo real, mitigando prejuízos financeiros e mantendo uma boa experiência para clientes legítimos.
+Este projeto foi desenvolvido como parte dos meus estudos práticos na Pós graduação de **Ciência de Dados e Inteligência Artificial pela Faculdade Líbano**. O objetivo principal é construir um modelo de Machine Learning capaz de identificar transações fraudulentas em tempo real, mitigando prejuízos financeiros e mantendo uma boa experiência para clientes legítimos.
 
 ## 📌 O Problema de Negócio
 Fraudes em serviços financeiros geram prejuízos bilionários anualmente. O grande desafio técnico deste problema é o **extremo desbalanceamento dos dados**, já que as fraudes representam geralmente menos de 1% do total de transações. Um modelo mal calibrado pode gerar muitos falsos positivos (bloquear clientes honestos) ou falsos negativos (deixar a fraude passar).
