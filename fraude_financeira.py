@@ -9,7 +9,7 @@ Original file is located at
 
 # ==============================================================================
 # PROJETO: DETECÇÃO DE FRAUDE FINANCEIRA
-# Autor: Seu Nome (Estudante de Ciência de Dados e IA - Faculdade Líbano)
+# Autor: Samir Marcelo (Estudante de Ciência de Dados e IA - Faculdade Líbano)
 # ==============================================================================
 
 # 1. IMPORTANDO AS BIBLIOTECAS ESSENCIAIS
@@ -26,7 +26,7 @@ from sklearn.metrics import classification_report, confusion_matrix, roc_auc_sco
 from imblearn.over_sampling import SMOTE
 from xgboost import XGBClassifier
 
-print("✨ Todas as bibliotecas foram carregadas com sucesso!")
+print(" Todas as bibliotecas foram carregadas com sucesso!")
 
 # 2. SIMULANDO O CONJUNTO DE DADOS DE FRAUDE
 # (Em um projeto real, você carregaria um arquivo CSV usando: pd.read_csv('dados.csv'))
@@ -37,7 +37,6 @@ n_samples = 10000
 vendas_normais = np.random.normal(loc=50, scale=30, size=9850)
 vendas_fraude = np.random.normal(loc=500, scale=200, size=150) # fraudes costumam ter valores maiores
 valores = np.concatenate([vendas_normais, vendas_fraude])
-
 risco_normal = np.random.uniform(0.1, 0.4, size=9850)
 risco_fraude = np.random.uniform(0.7, 1.0, size=150) # fraudes têm maior risco anterior
 riscos = np.concatenate([risco_normal, risco_fraude])
@@ -48,7 +47,7 @@ classes = np.concatenate([np.zeros(9850), np.ones(150)])
 df = pd.DataFrame({'valor_transacao': valores, 'score_risco': riscos, 'is_fraude': classes})
 df = df.sample(frac=1).reset_index(drop=True) # Misturando os dados
 
-print("\n📊 Resumo do desbalanceamento dos dados originais:")
+print("\n Resumo do desbalanceamento dos dados originais:")
 print(df['is_fraude'].value_counts())
 
 # 3. PRÉ-PROCESSAMENTO E DIVISÃO DOS DADOS
@@ -67,7 +66,7 @@ X_test_scaled = scaler.transform(X_test)
 smote = SMOTE(random_state=42)
 X_train_res, y_train_res = smote.fit_resample(X_train_scaled, y_train)
 
-print(f"\n🔄 Dados após aplicação do SMOTE para balanceamento:")
+print(f"\n Dados após aplicação do SMOTE para balanceamento:")
 print(pd.Series(y_train_res).value_counts())
 
 # 5. TREINANDO O MODELO DE MACHINE LEARNING (XGBoost)
@@ -77,7 +76,7 @@ modelo_xgb.fit(X_train_res, y_train_res)
 # 6. AVALIANDO AS PREVISÕES DO MODELO
 previsoes = modelo_xgb.predict(X_test_scaled)
 
-print("\n🎯 RELATÓRIO DE PERFORMANCE DO MODELO:")
+print("\n RELATÓRIO DE PERFORMANCE DO MODELO:")
 print(classification_report(y_test, previsoes))
 
 # Matriz de Confusão para ver os acertos gráficos
@@ -86,5 +85,33 @@ sns.heatmap(confusion_matrix(y_test, previsoes), annot=True, fmt='d', cmap='Blue
 plt.title('Matriz de Confusão')
 plt.ylabel('Realidade')
 plt.xlabel('Previsão do Modelo')
+plt.show()
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.metrics import confusion_matrix
+
+# Calculate the confusion matrix again for clarity
+cm = confusion_matrix(y_test, previsoes)
+
+plt.figure(figsize=(8, 6))
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
+            xticklabels=['Não Fraude (Previsto)', 'Fraude (Previsto)'],
+            yticklabels=['Não Fraude (Real)', 'Fraude (Real)'],
+            cbar=False) # Remove color bar if not needed
+
+plt.title('Matriz de Confusão Detalhada', fontsize=16)
+plt.ylabel('Valores Reais', fontsize=14)
+plt.xlabel('Valores Previstos', fontsize=14)
+plt.tick_params(axis='both', which='major', labelsize=12)
+plt.show()
+
+plt.figure(figsize=(10, 7))
+sns.scatterplot(data=df, x='valor_transacao', y='score_risco', hue='is_fraude', palette='coolwarm', alpha=0.7)
+plt.title('Transações Legítimas vs. Fraudes', fontsize=16)
+plt.xlabel('Valor da Transação', fontsize=14)
+plt.ylabel('Score de Risco', fontsize=14)
+plt.legend(title='É Fraude', labels=['Não Fraude', 'Fraude'])
+plt.grid(True, linestyle='--', alpha=0.6)
 plt.show()
 
